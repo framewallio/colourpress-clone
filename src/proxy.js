@@ -20,6 +20,23 @@ async function validSession(token) {
   } catch { return false; }
 }
 
+async function maintenanceIsActive() {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return false;
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(["GET", `colourpress:${process.env.VERCEL_ENV || process.env.NODE_ENV || "development"}:maintenance`]),
+      cache: "no-store",
+      signal: AbortSignal.timeout(800),
+    });
+    const value = (await response.json()).result;
+    return Boolean(value && JSON.parse(value)?.active === true);
+  } catch { return false; }
+}
+
 export async function proxy(request) {
   const pathname = request.nextUrl.pathname;
 
@@ -39,6 +56,13 @@ export async function proxy(request) {
     if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin/")) {
       return NextResponse.redirect(new URL("/admin", request.url));
     }
+  }
+
+  if (pathname !== "/maintenance" && !pathname.startsWith("/_next/") && pathname !== "/favicon.ico" && !pathname.startsWith("/admin") && !pathname.startsWith("/api/admin/") && await maintenanceIsActive()) {
+    if (pathname.startsWith("/api/")) return NextResponse.json({ message: "The site is temporarily unavailable for maintenance." }, { status: 503, headers: { "Cache-Control": "no-store" } });
+    const headers = new Headers(request.headers);
+    headers.set("x-colourpress-maintenance", "1");
+    return NextResponse.rewrite(new URL("/maintenance", request.url), { request: { headers } });
   }
 
   if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin/")) return NextResponse.next();

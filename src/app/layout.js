@@ -1,9 +1,12 @@
 import localFont from "next/font/local";
+import { headers } from "next/headers";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StorefrontOnly from "@/components/layout/StorefrontOnly";
 import { site } from "@/lib/site";
 import "./globals.css";
+
+export const instant = false;
 
 // Self-hosted fonts (no request to Fontshare/Google at runtime)
 const switzer = localFont({
@@ -133,7 +136,8 @@ export const viewport = {
   themeColor: "#fdfcfa",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const maintenancePage = (await headers()).get("x-colourpress-maintenance") === "1";
   return (
     // suppressHydrationWarning: inline scripts add classes to <html> before React loads
     <html
@@ -158,9 +162,9 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        <StorefrontOnly><Navbar /></StorefrontOnly>
+        <StorefrontOnly hidden={maintenancePage}><Navbar /></StorefrontOnly>
         {children}
-        <StorefrontOnly><Footer /></StorefrontOnly>
+        <StorefrontOnly hidden={maintenancePage}><Footer /></StorefrontOnly>
       </body>
     </html>
   );

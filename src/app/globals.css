@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+body:has(.cp-fade) .cp-storefront-only { display: none !important; }
+body:has(.cp-fade) { overflow: hidden; }
+body:has(.cp-fade) main { height: 100svh; min-height: 0; overflow: hidden; gap: 2rem; }
+body:has(.cp-fade) main { min-height: 100vh; }
+body:has(.cp-fade) main { height: 100vh; overflow: hidden; }
+body:has(.cp-fade) main { justify-content: center !important; }
+body:has(.cp-fade) main > header { display: none; }
+body:has(.cp-fade) main > section.cp-fade { width: 100%; max-width: none; margin-right: auto; }
+body:has(.cp-fade) main > section.cp-fade { align-items: center; justify-content: center; text-align: center; }
+body:has(.cp-fade) main > section.cp-fade { flex-direction: column; }
+body:has(.cp-fade) main > section.cp-fade > div { margin-top: 1.5rem; margin-left: 0; align-self: center; text-align: center; }
+body:has(.cp-fade) main > section.cp-fade > div > p:first-child { display: none; }
+body:has(.cp-fade) main > section.cp-fade > h1 { font-size: clamp(26px, 3vw, 44px); }
+body:has(.cp-fade) main > section.cp-fade > h1 { flex: none; }
+body:has(.cp-fade) .cp-dot,
+body:has(.cp-fade) .cp-letter,
+body:has(.cp-fade) .cp-fade,
+body:has(.cp-fade) .cp-glint,
+body:has(.cp-fade) .cp-slide { animation: none !important; }
+body:has(.cp-fade) main > div:last-child > div:last-child { display: none; }
+body:has(.cp-fade) main > div:last-child > div:first-child { display: none; }
+body:has(.cp-fade) main > div:last-child { display: none; }
+body:has(.cp-fade) main > section.cp-fade { align-items: center; justify-content: center; }
+body:has(.cp-fade) main > section.cp-fade { position: absolute; top: 50%; left: 50%; width: calc(100% - 2.5rem); transform: translate(-50%, -50%); }
+body:has(.cp-fade) main > div:last-child > div:last-child { font-size: clamp(36px, 12vw, 220px); letter-spacing: -0.07em; }
+
 @keyframes gift-play-ring {
   0% { opacity: 0.65; transform: scale(0.88); }
   100% { opacity: 0; transform: scale(1.48); }
