@@ -193,7 +193,7 @@ export async function priceCheckout(body, owner, { allowPricingReview = false, c
       addOns.push(addCharge(addon.name, addon.price));
     }
     const personalPrice = minorUnits(textPersonalisationPrice(product, personalText));
-    const letteringPrice = letteringMethods.length && personalText ? minorUnits(product.addOns.find((addon) => addon.slug === "custom-foiling")?.price) : 0;
+    const letteringPrice = letteringMethods.length && personalText ? minorUnits(product.addOns.find((addon) => addon.slug === "custom-foiling")?.price || 0) : 0;
     unit += personalPrice + letteringPrice;
     const ownDesignUrl = designUrl(item.designFileUrl, product.slug, owner);
     let cover;
