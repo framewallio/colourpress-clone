@@ -48,7 +48,7 @@ export function sanitizeCheckoutField(key, value) {
 export function sanitizeCheckoutForm(input = {}) {
   const form = Object.fromEntries(Object.keys(CHECKOUT_FIELD_RULES).map((key) => [key, sanitizeCheckoutField(key, input?.[key])]));
   form.area = cleanCheckoutText(input?.area);
-  for (const key of ["showCompany", "showNotes", "gift", "billingDifferent"]) form[key] = input?.[key] === true;
+  for (const key of ["showCompany", "showNotes", "gift", "billingDifferent", "needsWithinThreeDays"]) form[key] = input?.[key] === true;
   return form;
 }
 

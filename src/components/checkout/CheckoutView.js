@@ -681,15 +681,36 @@ function CheckoutForm({ buy, initial, router, checkoutAddons, addonsUnavailable,
               <fieldset className="pt-4">
                 <legend className="text-[18px] font-medium">Delivery</legend>
                 <p className="mt-1 mb-3 text-[14px] font-normal">Review the delivery fee and estimated timing before confirming.</p>
+                <label className="mb-3 flex cursor-pointer items-start gap-3 rounded-xl border border-[#e8e8e8] bg-[#fafaf9] px-4 py-3">
+                  <input
+                    type="checkbox"
+                    checked={form.needsWithinThreeDays}
+                    onChange={(event) => {
+                      const needsWithinThreeDays = event.target.checked;
+                      setForm((current) => ({
+                        ...current,
+                        needsWithinThreeDays,
+                        ...(!needsWithinThreeDays ? { area: "pickup" } : {}),
+                      }));
+                      setErrors((current) => ({ ...current, area: undefined }));
+                      setSubmissionMessage("");
+                    }}
+                    className="mt-1 size-4 shrink-0 accent-[#111]"
+                  />
+                  <span>
+                    <span className="block text-[14px] font-medium">I need my order within the next 3 days</span>
+                    <span className="mt-1 block text-[13px] leading-relaxed text-[#666]">Tick this to request delivery within 3 days and make the LKR 500 delivery option available. We’ll confirm whether the timing is possible.</span>
+                  </span>
+                </label>
                 <div className="grid grid-cols-1 gap-2">
                   {DELIVERY_AREAS.map((area) => (
                     <RadioRow
                       key={area.id}
                       name="delivery"
-                      checked={false}
-                      onChange={() => {}}
-                      disabled
-                      note="Unavailable right now"
+                      checked={form.area === area.id}
+                      onChange={() => set("area")(area.id)}
+                      disabled={!form.needsWithinThreeDays}
+                      note={!form.needsWithinThreeDays ? "Unavailable unless your order is needed within 3 days" : undefined}
                       title={area.label}
                       price={lkr(area.fee)}
                       detail={deliveryEstimate?.preorder ? `${lkr(area.fee)} · Pre-order` : `${lkr(area.fee)}`}
