@@ -690,7 +690,7 @@ function CheckoutForm({ buy, initial, router, checkoutAddons, addonsUnavailable,
                       setForm((current) => ({
                         ...current,
                         needsWithinThreeDays,
-                        ...(!needsWithinThreeDays ? { area: "pickup" } : {}),
+                        ...(needsWithinThreeDays ? { area: "pickup" } : {}),
                       }));
                       setErrors((current) => ({ ...current, area: undefined }));
                       setSubmissionMessage("");
@@ -699,7 +699,7 @@ function CheckoutForm({ buy, initial, router, checkoutAddons, addonsUnavailable,
                   />
                   <span>
                     <span className="block text-[14px] font-medium">I need my order within the next 3 days</span>
-                    <span className="mt-1 block text-[13px] leading-relaxed text-[#666]">Tick this to request delivery within 3 days and make the LKR 500 delivery option available. We’ll confirm whether the timing is possible.</span>
+                    <span className="mt-1 block text-[13px] leading-relaxed text-[#666]">If you need your order within 3 days, delivery is unavailable and pickup is the only option. Leave this unchecked to make LKR 500 delivery available.</span>
                   </span>
                 </label>
                 <div className="grid grid-cols-1 gap-2">
@@ -709,8 +709,8 @@ function CheckoutForm({ buy, initial, router, checkoutAddons, addonsUnavailable,
                       name="delivery"
                       checked={form.area === area.id}
                       onChange={() => set("area")(area.id)}
-                      disabled={!form.needsWithinThreeDays}
-                      note={!form.needsWithinThreeDays ? "Unavailable unless your order is needed within 3 days" : undefined}
+                      disabled={form.needsWithinThreeDays}
+                      note={form.needsWithinThreeDays ? "Unavailable for orders needed within 3 days" : undefined}
                       title={area.label}
                       price={lkr(area.fee)}
                       detail={deliveryEstimate?.preorder ? `${lkr(area.fee)} · Pre-order` : `${lkr(area.fee)}`}
